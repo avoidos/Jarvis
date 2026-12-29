@@ -35,15 +35,16 @@ jobs:
 
       - name: Install Android Rust tools
         run: cargo install cargo-ndk
-
       - name: Build APK
         shell: bash
         run: |
-          PROJECT=$(dirname "$(find source -name package.json | head -n 1)")
+          PROJECT=$(dirname "$(find source -name package.json -print -quit)")
           cd "$PROJECT"
           npm install
-          npx tauri android init
-          npx tauri android build --apk
+          npm install --global @tauri-apps/cli
+          tauri --version
+          tauri android init
+          tauri android build --apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
