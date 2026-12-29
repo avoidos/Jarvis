@@ -38,7 +38,7 @@ jobs:
       - name: Build APK
         shell: bash
         run: |
-          PROJECT=source/JARVIS-OpenUltron/android
+          PROJECT=source/JARVIS-OpenUltron/frontend
           cd "$PROJECT"
           npm install
           npm install --global @tauri-apps/cli
