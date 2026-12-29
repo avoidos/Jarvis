@@ -38,13 +38,11 @@ jobs:
       - name: Build APK
         shell: bash
         run: |
-          PROJECT=source/JARVIS-OpenUltron/frontend
-          cd "$PROJECT"
+          cd source/JARVIS-OpenUltron/frontend
           npm install
-          npm install --global @tauri-apps/cli
-          tauri --version
-          tauri android init
-          tauri android build --apk
+          npm run build:tauri
+          cd ../android
+          ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
