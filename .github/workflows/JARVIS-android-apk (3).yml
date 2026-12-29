@@ -3,9 +3,6 @@ name: Build JARVIS APK
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/JARVIS-android-apk.yml'
 
 jobs:
   build:
@@ -18,7 +15,9 @@ jobs:
         run: |
           cat JARVIS-source.part-* > JARVIS-source.zip
           unzip -t JARVIS-source.zip
+          mkdir source
           unzip JARVIS-source.zip -d source
+          find source -name package.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -34,21 +33,21 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
 
-      - name: Install Rust Android tools
-        run: |
-          cargo install cargo-ndk
-          rustup target add aarch64-linux-android
+      - name: Install Android Rust tools
+        run: cargo install cargo-ndk
 
       - name: Build APK
-        working-directory: source/JARVIS-OpenUltron
+        shell: bash
         run: |
+          PROJECT=$(dirname "$(find source -name package.json | head -n 1)")
+          cd "$PROJECT"
           npm install
-          npm run tauri android init
-          npm run tauri android build
+          npx tauri android init
+          npx tauri android build --apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JARVIS-APK
-          path: source/JARVIS-OpenUltron/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          path: source/**/build/outputs/apk/**/*.apk
           if-no-files-found: error
