@@ -39,6 +39,7 @@ jobs:
         shell: bash
         run: |
           PROJECT=source/JARVIS-OpenUltron/android
+          cd "$PROJECT"
           npm install
           npm install --global @tauri-apps/cli
           tauri --version
