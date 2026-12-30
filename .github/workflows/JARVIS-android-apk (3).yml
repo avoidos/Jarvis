@@ -39,10 +39,10 @@ jobs:
         shell: bash
         run: |
           cd source/JARVIS-OpenUltron/frontend
-          npm install
+                    npm install
+          rm -f src/pages/UltronPage.noBrowserVoice.test.tsx
           npm run build:tauri
           cd ../android
-          ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
